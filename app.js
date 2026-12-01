@@ -9,10 +9,17 @@ const elements = {
   mapFallback: document.getElementById("map-fallback")
 };
 
+const geolocationOptions = {
+  enableHighAccuracy: true,
+  timeout: 10000,
+  maximumAge: 0
+};
+
 let map = null;
 let currentMarker = null;
 let accuracyCircle = null;
 let currentPosition = null;
+let isLocating = false;
 
 function setStatus(message, state = "idle") {
   elements.status.textContent = message;
@@ -73,19 +80,52 @@ function showPosition(position) {
   }
 }
 
-function requestPosition() {
+function canUseGeolocation() {
+  if (!window.isSecureContext) {
+    setStatus("Se requiere una conexión segura", "error");
+    setMessage(elements.error, "Abre la aplicación en localhost o mediante HTTPS para acceder a tu ubicación.");
+    return false;
+  }
+
   if (!navigator.geolocation) {
     setStatus("Ubicación no disponible", "error");
     setMessage(elements.error, "Este navegador no admite geolocalización.");
-    return;
+    return false;
   }
 
+  return true;
+}
+
+function handleLocationError(error) {
+  const messages = {
+    1: "Permiso denegado. Habilita la ubicación para este sitio en la configuración del navegador y vuelve a intentarlo.",
+    2: "No se pudo determinar tu posición. Comprueba la señal GPS o la conexión y vuelve a intentarlo.",
+    3: "Se agotó el tiempo de espera. Inténtalo de nuevo en un lugar con mejor señal."
+  };
+  setStatus("No se pudo obtener la ubicación", "error");
+  setMessage(elements.error, messages[error.code] || "Ocurrió un error al obtener tu ubicación. Inténtalo de nuevo.");
+}
+
+function requestPosition() {
+  if (isLocating || !canUseGeolocation()) return;
+
+  isLocating = true;
+  elements.getLocation.disabled = true;
   setStatus("Obteniendo ubicación…", "loading");
   setMessage(elements.error, "");
-  navigator.geolocation.getCurrentPosition(showPosition, () => {
-    setStatus("No se pudo obtener la ubicación", "error");
-    setMessage(elements.error, "No se pudo obtener tu ubicación. Inténtalo de nuevo.");
-  });
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      isLocating = false;
+      elements.getLocation.disabled = false;
+      showPosition(position);
+    },
+    (error) => {
+      isLocating = false;
+      elements.getLocation.disabled = false;
+      handleLocationError(error);
+    },
+    geolocationOptions
+  );
 }
 
 elements.getLocation.addEventListener("click", requestPosition);
