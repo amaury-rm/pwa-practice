@@ -48,10 +48,27 @@ button { font: inherit; }
 .location-panel > .button { width: 100%; }
 .helper-text, .map-help { color: #64748b; font-size: .85rem; line-height: 1.55; }
 .helper-text { margin: 10px 0 25px; }
+.tracking-controls, .destination-actions { display: flex; gap: 9px; }
+.tracking-controls { margin-bottom: 22px; }
+.tracking-controls .button { flex: 1; font-size: .84rem; }
 .coordinates { display: grid; gap: 10px; margin: 0; }
 .coordinates > div { display: flex; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
 .coordinates dt { color: #475569; font-size: .86rem; }
 .coordinates dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.destination-panel { margin-top: 25px; padding-top: 22px; border-top: 1px solid #e2e8f0; }
+.destination-panel h3 { margin: 0; font-size: 1.12rem; }
+.destination-panel .helper-text { margin: 7px 0 18px; }
+.distance-value { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 18px; padding: 14px 16px; border-radius: 12px; background: #f0fdfa; color: #115e59; font-size: .87rem; }
+.distance-value output { font-weight: 800; font-variant-numeric: tabular-nums; }
+.radius-label { display: block; margin-bottom: 7px; font-size: .86rem; font-weight: 700; }
+.radius-label span { color: #64748b; font-weight: 400; }
+#arrival-radius { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 10px; color: #111827; font: inherit; }
+#arrival-radius:focus-visible { outline: 3px solid #0d9488; outline-offset: 2px; }
+.arrival-message { min-height: 42px; margin: 14px 0; color: #475569; font-size: .88rem; line-height: 1.5; }
+.arrival-message[data-arrived="true"] { color: #0f766e; font-weight: 700; }
+.destination-actions .button { flex: 1; font-size: .82rem; }
+.destination-pin { display: grid; place-items: center; width: 30px; height: 30px; border: 3px solid #fff; border-radius: 50%; background: #ea580c; box-shadow: 0 2px 8px #11182755; }
+.destination-pin::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 .message { margin: 18px 0 0; padding: 13px 15px; border-radius: 10px; font-size: .9rem; line-height: 1.5; }
 .message[hidden], .map-fallback[hidden] { display: none; }
 .message-error { border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; }
@@ -76,4 +93,5 @@ button { font: inherit; }
   .intro { padding: 26px 22px; border-radius: 18px; }
   .panel { padding: 22px; border-radius: 18px; }
   #map { height: 320px; }
+  .tracking-controls, .destination-actions { flex-direction: column; }
 }

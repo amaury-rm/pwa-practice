@@ -47,11 +47,27 @@
             </div>
             <button id="get-location" class="button button-primary" type="button">Obtener ubicación</button>
             <p class="helper-text">El navegador te pedirá permiso para acceder a tu posición.</p>
+            <div class="tracking-controls" role="group" aria-label="Seguimiento continuo">
+              <button id="start-tracking" class="button button-secondary" type="button">Iniciar seguimiento</button>
+              <button id="stop-tracking" class="button button-secondary" type="button" disabled>Detener seguimiento</button>
+            </div>
             <dl class="coordinates">
               <div><dt>Latitud</dt><dd><output id="latitude">—</output></dd></div>
               <div><dt>Longitud</dt><dd><output id="longitude">—</output></dd></div>
               <div><dt>Precisión aproximada</dt><dd><output id="accuracy">—</output></dd></div>
             </dl>
+            <div class="destination-panel">
+              <h3>Destino</h3>
+              <p class="helper-text">Toca el mapa para elegir o cambiar tu destino.</p>
+              <p class="distance-value"><span>Distancia restante</span> <output id="distance">—</output></p>
+              <label class="radius-label" for="arrival-radius">Radio de llegada <span>(metros)</span></label>
+              <input id="arrival-radius" type="number" min="10" max="1000" step="10" value="50" inputmode="numeric">
+              <p id="arrival-message" class="arrival-message" role="status" aria-live="polite">Selecciona un destino en el mapa.</p>
+              <div class="destination-actions">
+                <button id="vibrate-arrival" class="button button-warning" type="button" disabled>Vibrar al llegar</button>
+                <button id="clear-destination" class="button button-secondary" type="button" disabled>Eliminar destino</button>
+              </div>
+            </div>
             <p id="error-message" class="message message-error" role="alert" hidden></p>
             <p id="info-message" class="message message-info" role="status" aria-live="polite" hidden></p>
           </section>
@@ -68,7 +84,7 @@
               <div id="map" aria-label="Mapa interactivo de OpenStreetMap"></div>
               <p id="map-fallback" class="map-fallback">El mapa estará disponible cuando se cargue Leaflet.</p>
             </div>
-            <p class="map-help">El mapa utiliza datos de OpenStreetMap y requiere conexión para cargar nuevas áreas.</p>
+            <p class="map-help">Toca el mapa para marcar un destino. Los datos de OpenStreetMap requieren conexión para cargar nuevas áreas.</p>
           </section>
         </div>
       </main>
