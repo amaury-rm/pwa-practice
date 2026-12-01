@@ -3,9 +3,77 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0D9488">
+    <meta name="description" content="Consulta tu ubicación en un mapa y sigue tu recorrido con GeoPWA UTXJ.">
     <title>GeoPWA UTXJ</title>
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="./app.js"></script>
   </head>
   <body>
-    <h1>GeoPWA UTXJ</h1>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-mark" aria-hidden="true">◎</div>
+        <div>
+          <p class="eyebrow">Práctica guiada · Semana 13</p>
+          <h1>GeoPWA UTXJ</h1>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="intro-title">
+          <div>
+            <p class="eyebrow">Tu ubicación, a tu alcance</p>
+            <h2 id="intro-title">Explora dónde estás</h2>
+            <p class="intro-copy">Consulta tus coordenadas y visualiza tu posición en el mapa. Tu ubicación se solicita solo cuando presionas el botón.</p>
+          </div>
+          <div class="status-card">
+            <span class="status-label">Estado de geolocalización</span>
+            <p id="location-status" class="status-value" role="status" aria-live="polite">Esperando tu solicitud</p>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel location-panel" aria-labelledby="location-title">
+            <div class="section-heading">
+              <span class="section-icon" aria-hidden="true">⌖</span>
+              <div>
+                <p class="eyebrow">Posición actual</p>
+                <h2 id="location-title">Tus coordenadas</h2>
+              </div>
+            </div>
+            <button id="get-location" class="button button-primary" type="button">Obtener ubicación</button>
+            <p class="helper-text">El navegador te pedirá permiso para acceder a tu posición.</p>
+            <dl class="coordinates">
+              <div><dt>Latitud</dt><dd><output id="latitude">—</output></dd></div>
+              <div><dt>Longitud</dt><dd><output id="longitude">—</output></dd></div>
+              <div><dt>Precisión aproximada</dt><dd><output id="accuracy">—</output></dd></div>
+            </dl>
+            <p id="error-message" class="message message-error" role="alert" hidden></p>
+            <p id="info-message" class="message message-info" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="panel map-panel" aria-labelledby="map-title">
+            <div class="section-heading map-heading">
+              <div>
+                <p class="eyebrow">Vista interactiva</p>
+                <h2 id="map-title">Mapa</h2>
+              </div>
+              <span class="map-caption">OpenStreetMap</span>
+            </div>
+            <div class="map-frame">
+              <div id="map" aria-label="Mapa interactivo de OpenStreetMap"></div>
+              <p id="map-fallback" class="map-fallback">El mapa estará disponible cuando se cargue Leaflet.</p>
+            </div>
+            <p class="map-help">El mapa utiliza datos de OpenStreetMap y requiere conexión para cargar nuevas áreas.</p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">GeoPWA UTXJ · Acceso al dispositivo en PWA</footer>
+    </div>
   </body>
 </html>
