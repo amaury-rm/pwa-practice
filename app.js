@@ -40,11 +40,26 @@ function initializeMap() {
   }
 
   map = L.map("map").setView([20.2767, -97.9617], 13);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> colaboradores'
   }).addTo(map);
+  tileLayer.on("tileerror", () => {
+    if (!navigator.onLine) updateConnectivityStatus();
+  });
   elements.mapFallback.hidden = true;
+}
+
+function updateConnectivityStatus() {
+  setMessage(elements.info, navigator.onLine ? "" : "Sin conexión: puedes usar la interfaz y el GPS, pero los mosaicos externos del mapa pueden no estar disponibles.");
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+
+  navigator.serviceWorker.register("./sw.js").catch(() => {
+    setMessage(elements.info, "No se pudo activar el modo sin conexión. Recarga la página para volver a intentarlo.");
+  });
 }
 
 function showPosition(position) {
@@ -129,4 +144,8 @@ function requestPosition() {
 }
 
 elements.getLocation.addEventListener("click", requestPosition);
+window.addEventListener("online", updateConnectivityStatus);
+window.addEventListener("offline", updateConnectivityStatus);
 initializeMap();
+updateConnectivityStatus();
+registerServiceWorker();
