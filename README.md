@@ -23,6 +23,8 @@ Se usan HTML5, CSS3 y JavaScript Vanilla. Leaflet 1.9.4 se distribuye localmente
 ├── icon-192.png            Icono PNG 192 × 192
 ├── icon-512.png            Icono PNG 512 × 512
 ├── vendor/leaflet/         Leaflet, imágenes de marcador y licencia
+├── Dockerfile              Imagen NGINX para DigitalOcean
+├── .dockerignore           Contexto de construcción reducido
 ├── .gitignore
 └── README.md
 ```
@@ -40,6 +42,29 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Abre `http://127.0.0.1:8000/`. También puedes usar Live Server en VS Code. Abrir `index.html` directamente como archivo no permite registrar el Service Worker.
+
+### Contenedor Docker y DigitalOcean
+
+El `Dockerfile` usa NGINX sin privilegios para servir únicamente los archivos estáticos en el puerto **8080**. No agrega backend ni base de datos. Para construir y probar localmente:
+
+```bash
+docker build --platform linux/amd64 -t geopwa-utxj:local .
+docker run --rm -p 8080:8080 geopwa-utxj:local
+```
+
+Abre `http://127.0.0.1:8080/` en la computadora. Para usar la geolocalización desde un móvil, despliega el contenedor en una URL HTTPS: una dirección HTTP de la red local no es un contexto seguro para la Geolocation API.
+
+Para subirla a **DigitalOcean Container Registry** después de configurar `doctl` y crear un registro:
+
+```bash
+doctl registries login MI_REGISTRO
+docker tag geopwa-utxj:local registry.digitalocean.com/MI_REGISTRO/geopwa-utxj:1.0.0
+docker push registry.digitalocean.com/MI_REGISTRO/geopwa-utxj:1.0.0
+```
+
+En **DigitalOcean App Platform**, elige **Create → App Platform → Container image**, selecciona esa imagen y etiqueta, configura un servicio web con puerto HTTP **8080** y ruta `/`, y despliega. App Platform proporciona una URL HTTPS. No se necesitan variables de entorno. La imagen debe estar en un registro accesible por DigitalOcean; construirla localmente no la publica.
+
+La configuración de la imagen y las rutas `COPY` se revisaron estáticamente. La construcción y la ejecución del contenedor quedan pendientes en un equipo con acceso al daemon de Docker.
 
 ## Uso
 
@@ -64,6 +89,7 @@ El repositorio ya tenía un commit inicial, `main`, una rama `dev` y un remoto `
 | `feature/permissions-errors` | Contexto seguro, permisos y errores |
 | `feature/pwa-offline` | Manifest, Service Worker y recursos locales |
 | `feature/tracking-vibration` | Seguimiento, destino y vibración |
+| `feature/docker-deployment` | Imagen Docker para DigitalOcean |
 | `release/1.0.0` | Validación, correcciones y documentación |
 
 ## Pruebas con Chrome DevTools
@@ -136,7 +162,7 @@ Esta práctica implementa geolocalización, vibración y Cache API. Cámara, mic
 Este trabajo no publica ni modifica el remoto. Cuando decidas publicarlo, sube las ramas y la etiqueta:
 
 ```bash
-git push origin main develop feature/project-setup feature/user-interface feature/geolocation-map feature/permissions-errors feature/pwa-offline feature/tracking-vibration release/1.0.0
+git push origin main develop feature/project-setup feature/user-interface feature/geolocation-map feature/permissions-errors feature/pwa-offline feature/tracking-vibration feature/docker-deployment release/1.0.0
 git push origin v1.0.0
 ```
 
