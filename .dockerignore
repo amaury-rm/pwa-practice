@@ -1,0 +1,7 @@
+.git
+.agents
+.aws
+.codex
+.DS_Store
+README.md
+*.log
