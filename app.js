@@ -185,7 +185,7 @@ function startTracking() {
       setStatus("Seguimiento activo", "success");
     },
     (error) => {
-      stopTracking(false);
+      if (error.code === 1) stopTracking(false);
       handleLocationError(error);
     },
     geolocationOptions
