@@ -25,6 +25,7 @@ Se usan HTML5, CSS3 y JavaScript Vanilla. Leaflet 1.9.4 se distribuye localmente
 ├── vendor/leaflet/         Leaflet, imágenes de marcador y licencia
 ├── Dockerfile              Imagen NGINX para DigitalOcean
 ├── .dockerignore           Contexto de construcción reducido
+├── .do/app.yaml             Especificación de DigitalOcean App Platform
 ├── .gitignore
 └── README.md
 ```
@@ -64,6 +65,12 @@ docker push registry.digitalocean.com/MI_REGISTRO/geopwa-utxj:1.0.0
 
 En **DigitalOcean App Platform**, elige **Create → App Platform → Container image**, selecciona esa imagen y etiqueta, configura un servicio web con puerto HTTP **8080** y ruta `/`, y despliega. App Platform proporciona una URL HTTPS. No se necesitan variables de entorno. La imagen debe estar en un registro accesible por DigitalOcean; construirla localmente no la publica.
 
+También puedes crear la aplicación con la especificación [`.do/app.yaml`](.do/app.yaml), después de subir la imagen indicada. Ajusta `region` si deseas otra región; el YAML usa el registro predeterminado de tu cuenta de DigitalOcean, el repositorio `geopwa-utxj` y la etiqueta `1.0.0`. El servicio se expone en la ruta `/` por defecto.
+
+```bash
+doctl apps create --spec .do/app.yaml
+```
+
 La configuración de la imagen y las rutas `COPY` se revisaron estáticamente. La construcción y la ejecución del contenedor quedan pendientes en un equipo con acceso al daemon de Docker.
 
 ## Uso
@@ -90,6 +97,7 @@ El repositorio ya tenía un commit inicial, `main`, una rama `dev` y un remoto `
 | `feature/pwa-offline` | Manifest, Service Worker y recursos locales |
 | `feature/tracking-vibration` | Seguimiento, destino y vibración |
 | `feature/docker-deployment` | Imagen Docker para DigitalOcean |
+| `feature/digitalocean-app-spec` | YAML de App Platform |
 | `release/1.0.0` | Validación, correcciones y documentación |
 
 ## Pruebas con Chrome DevTools
@@ -162,7 +170,7 @@ Esta práctica implementa geolocalización, vibración y Cache API. Cámara, mic
 Este trabajo no publica ni modifica el remoto. Cuando decidas publicarlo, sube las ramas y la etiqueta:
 
 ```bash
-git push origin main develop feature/project-setup feature/user-interface feature/geolocation-map feature/permissions-errors feature/pwa-offline feature/tracking-vibration feature/docker-deployment release/1.0.0
+git push origin main develop feature/project-setup feature/user-interface feature/geolocation-map feature/permissions-errors feature/pwa-offline feature/tracking-vibration feature/docker-deployment feature/digitalocean-app-spec release/1.0.0
 git push origin v1.0.0
 ```
 
